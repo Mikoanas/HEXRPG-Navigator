@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEXRPG Navigator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">YOUR HEX COMPANION</div>
+      <h1>HEXRPG Navigator</h1>
+      <p class="sub">Pick a place to visit, then explore it at your own pace.</p>
+    </header>
+
+    <section class="notice">
+      Automation runs only in the active HEXRPG tab. You can stop it any time from this popup.
+    </section>
+
+    <section class="automation">
+      <h2>Automatic browsing</h2>
+      <p class="timer-warning">⚠️ Chrome may delay timers. Values below 30 seconds are accepted, but timed actions may still run no faster than every 30 seconds.</p>
+      <label class="toggle"><input id="auto-switch" type="checkbox"><span>Automatically switch between HEX pages</span></label>
+      <label for="switch-seconds">Wait before each switch (seconds)</label>
+      <input id="switch-seconds" type="number" min="1" max="86400" value="300">
+      <label class="toggle"><input id="auto-scroll" type="checkbox"><span>Scroll to a random place automatically</span></label>
+      <label for="scroll-seconds">Scroll every (seconds)</label>
+      <input id="scroll-seconds" type="number" min="1" max="86400" value="120">
+      <label class="toggle"><input id="auto-click" type="checkbox"><span>Click a random link or button automatically</span></label>
+      <label for="click-seconds">Click every (seconds)</label>
+      <input id="click-seconds" type="number" min="1" max="86400" value="120">
+      <button id="save-settings" class="primary wide">Save automation settings</button>
+      <p id="automation-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>Choose a HEX page</h2>
+      <div id="pages" class="pages"></div>
+    </section>
+
+    <section class="custom">
+      <h2>Save your own HEX shortcuts</h2>
+      <label for="shortcut-name">Shortcut name</label>
+      <input id="shortcut-name" type="text" placeholder="My profile, trade page, shop…" maxlength="32" autocomplete="off">
+      <label for="url">Paste the page address</label>
+      <div class="custom-row">
+        <input id="url" type="url" placeholder="https://www.hexrpg.com/..." autocomplete="off">
+        <button id="save-custom" class="primary">Save</button>
+      </div>
+      <p id="error" role="alert" class="error" hidden>Enter a name and a valid https://www.hexrpg.com/ address.</p>
+    </section>
+
+    <footer>Shortcuts and settings stay on this device. Timed actions run on the active HEXRPG page while enabled.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
