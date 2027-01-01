@@ -93,6 +93,54 @@ function renderPages() {
 
 renderPages();
 
+let uptimeBase = 0;
+let uptimeStart = 0;
+
+function renderUptime() {
+  const ms = uptimeBase + (uptimeStart ? Math.max(0, Date.now() - uptimeStart) : 0);
+  const seconds = Math.floor(ms / 1000);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const remainder = seconds % 60;
+  document.getElementById("uptime").textContent = [hours, minutes, remainder].map(n => String(n).padStart(2, "0")).join(":");
+  document.getElementById("uptime-status").textContent = uptimeStart
+    ? "Automation enabled. Time accumulates while Chrome is running."
+    : "Automation is off. Total enabled time is saved.";
+}
+
+async function refreshStats() {
+  const { reStats = [], automationUptimeMs = 0 } = await chrome.storage.local.get(["reStats", "automationUptimeMs"]);
+  const { uptimeStartedAt } = await chrome.storage.session.get("uptimeStartedAt");
+  uptimeBase = automationUptimeMs;
+  uptimeStart = uptimeStartedAt || 0;
+  renderUptime();
+  document.getElementById("re-total").textContent = String(reStats.reduce((sum, item) => sum + item.count, 0));
+  const list = document.getElementById("re-items");
+  list.replaceChildren();
+  for (const item of [...reStats].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))) {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = item.name;
+    const count = document.createElement("strong");
+    count.textContent = String(item.count);
+    row.append(name, count);
+    list.append(row);
+  }
+  document.getElementById("re-empty").hidden = reStats.length > 0;
+}
+
+refreshStats();
+setInterval(renderUptime, 1000);
+chrome.storage.onChanged.addListener((changes, area) => {
+  if ((area === "local" && (changes.reStats || changes.automationUptimeMs)) || (area === "session" && changes.uptimeStartedAt)) refreshStats();
+});
+for (const [id, type] of [["reset-re", "reset-re-stats"], ["reset-uptime", "reset-uptime"]]) {
+  document.getElementById(id).addEventListener("click", async () => {
+    await chrome.runtime.sendMessage({ type });
+    refreshStats();
+  });
+}
+
 const automationFields = {
   autoSwitch: document.getElementById("auto-switch"),
   switchSeconds: document.getElementById("switch-seconds"),
