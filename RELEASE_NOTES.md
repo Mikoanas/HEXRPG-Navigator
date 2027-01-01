@@ -1,3 +1,19 @@
+# HEXRPG Navigator v1.1.0
+
+## What's new
+
+- Track random event item awards using the HEXRPG event table markup.
+- See the total number of detected awards and a count for each item.
+- Track accumulated automation uptime with a separate reset button.
+
+## Notes
+
+The tracker counts matching award rows individually. Events with different markup may be missed, and repeated displays of the same award may be counted again. Uptime measures time with automation enabled while Chrome is running, including time on other tabs.
+
+**Coded using 6 LUNA.**
+
+---
+
 # HEXRPG Navigator v1.0.0
 
 Meet HEXRPG Navigator, a Chrome extension for opening HEXRPG destinations, saving shortcuts, and configuring optional browsing actions.
