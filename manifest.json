@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HEXRPG Navigator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A page navigator for HEXRPG with optional timed browsing automation.",
   "permissions": [
     "activeTab",
@@ -17,6 +17,11 @@
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [{
+    "matches": ["https://www.hexrpg.com/*", "https://hexrpg.com/*"],
+    "js": ["re-tracker.js"],
+    "run_at": "document_idle"
+  }],
   "action": {
     "default_title": "HEXRPG Navigator",
     "default_popup": "popup.html"
