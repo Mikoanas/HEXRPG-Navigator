@@ -15,6 +15,14 @@ h2 { margin: 0 0 8px; font-size: 12px; }
 .page .remove { margin-left: 8px; padding: 2px 5px; background: #322634; color: #dfb4ca; font-size: 10px; }
 .custom { border-top: 1px solid #302c38; margin-top: 14px; padding-top: 12px; }
 .automation { border-top: 1px solid #302c38; margin-top: 13px; padding-top: 12px; }
+.stats { border-top: 1px solid #302c38; margin-top: 13px; padding-top: 12px; }
+.stat-row, .item-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stat-row strong { color: #c4a8ff; font-size: 23px; font-variant-numeric: tabular-nums; }
+.stat-row button { padding: 6px 10px; background: #302c38; color: #ddd6e8; }
+.stat-note { margin: 4px 0; color: #a9a2b3; font-size: 10px; line-height: 1.4; }
+.item-list { list-style: none; padding: 0; margin: 7px 0 0; max-height: 150px; overflow-y: auto; }
+.item-list li { padding: 5px 0; border-bottom: 1px solid #302c38; font-size: 11px; }
+.item-list li strong { color: #c4a8ff; }
 .timer-warning { margin: 0 0 9px; color: #f0c779; font-size: 10px; line-height: 1.4; }
 .automation > label:not(.toggle) { margin-top: 8px; }
 .automation input[type="number"] { width: 100%; }
