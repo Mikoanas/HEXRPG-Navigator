@@ -34,6 +34,20 @@
       <p id="automation-status" class="status" aria-live="polite"></p>
     </section>
 
+    <section class="stats">
+      <h2>Random events</h2>
+      <div class="stat-row"><strong id="re-total">0</strong><button id="reset-re" type="button">Reset</button></div>
+      <p class="stat-note">Detected item awards</p>
+      <ul id="re-items" class="item-list"></ul>
+      <p id="re-empty" class="stat-note">No items detected yet.</p>
+    </section>
+
+    <section class="stats">
+      <h2>Automation uptime</h2>
+      <div class="stat-row"><strong id="uptime">00:00:00</strong><button id="reset-uptime" type="button">Reset</button></div>
+      <p id="uptime-status" class="stat-note">Automation is off.</p>
+    </section>
+
     <section>
       <h2>Choose a HEX page</h2>
       <div id="pages" class="pages"></div>
